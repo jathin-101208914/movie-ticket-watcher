@@ -25,6 +25,10 @@ jobs:
           TELEGRAM_ENABLED: ${{ secrets.TELEGRAM_ENABLED }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_HEARTBEAT_CHAT_ID: ${{ secrets.TELEGRAM_HEARTBEAT_CHAT_ID }}
+          TELEGRAM_ALERT_THREAD_ID: ${{ secrets.TELEGRAM_ALERT_THREAD_ID }}
+          TELEGRAM_HEARTBEAT_THREAD_ID: ${{ secrets.TELEGRAM_HEARTBEAT_THREAD_ID }}
           # Enable Twilio if you set secrets
           TWILIO_ENABLED: ${{ secrets.TWILIO_ENABLED }}
           TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
@@ -41,7 +45,11 @@ jobs:
               config.telegram = {
                 enabled: true,
                 botToken: process.env.TELEGRAM_BOT_TOKEN,
-                chatId: process.env.TELEGRAM_CHAT_ID
+                chatId: process.env.TELEGRAM_CHAT_ID,
+                alertChatId: process.env.TELEGRAM_ALERT_CHAT_ID || process.env.TELEGRAM_CHAT_ID,
+                heartbeatChatId: process.env.TELEGRAM_HEARTBEAT_CHAT_ID || process.env.TELEGRAM_CHAT_ID,
+                alertThreadId: process.env.TELEGRAM_ALERT_THREAD_ID || '',
+                heartbeatThreadId: process.env.TELEGRAM_HEARTBEAT_THREAD_ID || ''
               };
             }
             if (process.env.TWILIO_ENABLED === 'true') {
