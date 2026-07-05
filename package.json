@@ -1,0 +1,11 @@
+{
+  "name": "movie-ticket-watcher",
+  "version": "1.0.0",
+  "description": "Real-time BookMyShow/Prasads movie ticket availability watcher",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}

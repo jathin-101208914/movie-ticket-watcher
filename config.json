@@ -1,0 +1,27 @@
+{
+  "movie": "Spider-Man: Brand New Day",
+  "screen": "SCREEN 4",
+  "dates": ["20260730"],
+  "pollingIntervalSeconds": 15,
+  "telegram": {
+    "enabled": true,
+    "botToken": "8972903520:AAHV0fvoHWfltQ5S5D9K2oS4BT2YujSLLt4",
+    "chatId": "-1004462133493",
+    "alertChatId": "-1004462133493",
+    "heartbeatChatId": "-1004462133493",
+    "alertThreadId": "5",
+    "heartbeatThreadId": "3",
+    "heartbeatIntervalMinutes": 5
+  },
+  "twilio": {
+    "enabled": false,
+    "accountSid": "",
+    "authToken": "",
+    "fromNumber": "",
+    "toNumber": "",
+    "type": "call"
+  },
+  "cinemaCode": "PRSD",
+  "subregionCode": "HYD",
+  "venueCode": "PRHN"
+}

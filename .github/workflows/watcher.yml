@@ -1,0 +1,60 @@
+name: Movie Ticket Watcher
+
+on:
+  schedule:
+    # Run once every hour
+    - cron: '0 * * * *'
+  # Allow manual trigger from GitHub UI
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Run Ticket Watcher
+        env:
+          # Enable Telegram if you set secrets on your repo
+          TELEGRAM_ENABLED: ${{ secrets.TELEGRAM_ENABLED }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # Enable Twilio if you set secrets
+          TWILIO_ENABLED: ${{ secrets.TWILIO_ENABLED }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+          TWILIO_TO_NUMBER: ${{ secrets.TWILIO_TO_NUMBER }}
+          TWILIO_TYPE: ${{ secrets.TWILIO_TYPE }}
+        run: |
+          # Create temporary config from environment variables if secrets are present
+          node -e "
+            const fs = require('fs');
+            const config = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+            if (process.env.TELEGRAM_ENABLED === 'true') {
+              config.telegram = {
+                enabled: true,
+                botToken: process.env.TELEGRAM_BOT_TOKEN,
+                chatId: process.env.TELEGRAM_CHAT_ID
+              };
+            }
+            if (process.env.TWILIO_ENABLED === 'true') {
+              config.twilio = {
+                enabled: true,
+                accountSid: process.env.TWILIO_ACCOUNT_SID,
+                authToken: process.env.TWILIO_AUTH_TOKEN,
+                fromNumber: process.env.TWILIO_FROM_NUMBER,
+                toNumber: process.env.TWILIO_TO_NUMBER,
+                type: process.env.TWILIO_TYPE || 'call'
+              };
+            }
+            fs.writeFileSync('config.json', JSON.stringify(config, null, 2));
+          "
+          # Run watcher for 55 minutes (3300 seconds), polling every 15s
+          node index.js --max-runtime 3300
