@@ -81,7 +81,7 @@ Example output:
 [2026-07-05T12:00:02.000Z] [INFO] Monitoring user-configured date(s): 20260730
 [2026-07-05T12:00:02.100Z] [INFO] Polling seat availability for 1 movie(s) across 1 date(s)...
 [2026-07-05T12:00:02.500Z] [INFO] === Watcher Initialization Summary ===
-[2026-07-05T12:00:02.500Z] [INFO] Watching: Spider-Man: Brand New Day (HDR By Barco) - English | 20260730 | 08:00AM | SCREEN 4 | Seats Available: 20
+[2026-07-05T12:00:02.500Z] [INFO] Watching: Spider-Man: Brand New Day (HDR By Barco) - English | 20260730 | 08:00AM | SCREEN 4
 [2026-07-05T12:00:02.500Z] [INFO] =======================================
 [2026-07-05T12:00:02.500Z] [INFO] Polling cycle complete. Next cycle in 16 seconds.
 ...
