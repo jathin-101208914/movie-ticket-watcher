@@ -1,17 +1,17 @@
 {
-  "movie": "Spider-Man: Brand New Day",
+  "movie": "Avengers: Doomsday",
   "screen": "SCREEN 4",
-  "dates": ["20260730"],
-  "pollingIntervalSeconds": 15,
+  "dates": [],
+  "pollingIntervalSeconds": 300,
   "telegram": {
     "enabled": true,
-    "botToken": "8972903520:AAHV0fvoHWfltQ5S5D9K2oS4BT2YujSLLt4",
-    "chatId": "-1004462133493",
-    "alertChatId": "-1004462133493",
-    "heartbeatChatId": "-1004462133493",
-    "alertThreadId": "5",
-    "heartbeatThreadId": "3",
-    "heartbeatIntervalMinutes": 5
+    "botToken": "",
+    "chatId": "",
+    "alertChatId": "",
+    "heartbeatChatId": "",
+    "alertThreadId": "",
+    "heartbeatThreadId": "",
+    "heartbeatIntervalMinutes": 60
   },
   "twilio": {
     "enabled": false,
