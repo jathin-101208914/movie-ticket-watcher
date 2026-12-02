@@ -1,0 +1,16 @@
+name: BookMyShow Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check BookMyShow access
+        run: |
+          curl -L --max-time 30 \
+            -o /dev/null \
+            -w "HTTP Status: %{http_code}\n" \
+            "https://in.bookmyshow.com/"
